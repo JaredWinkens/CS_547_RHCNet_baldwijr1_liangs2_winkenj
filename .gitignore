@@ -3,3 +3,5 @@ data/
 *.pyc
 __pycache__/
 *.pth
+vis/
+inbox/

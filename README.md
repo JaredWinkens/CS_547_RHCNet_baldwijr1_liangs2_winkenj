@@ -26,6 +26,22 @@ The basic installation follows with [mmdetection](https://github.com/mousecpn/mm
 
 **UTDAC2020**: https://drive.google.com/file/d/1avyB-ht3VxNERHpAwNTuBRFOxiXDMczI/view?usp=sharing
 
+### Prepare DUO automatically
+
+From the repository root, run:
+
+```
+python tools/prepare_duo.py
+```
+
+The script uses an existing DUO extraction/archive when available; otherwise it
+downloads the DUO archive from [Figshare](https://figshare.com/articles/dataset/DUO_zip/25370527)
+and verifies its checksum. It prepares the COCO files and image folders under
+`data/DUO`, as expected by the RHCNet DUO config. If the source has no validation
+split, 10% of the training images are reserved for validation using a fixed seed;
+the official test split is kept separate. The downloaded archive is about 3.4 GB,
+in addition to space needed for the extracted images. The Figshare record lists
+the dataset under CC BY 4.0; refer to it for attribution and redistribution terms.
 
 Other underwater datasets: https://github.com/mousecpn/Collection-of-Underwater-Object-Detection-Dataset
 
@@ -50,14 +66,26 @@ udmdet
 
 ## Train
 
+Prepare the dataset once, then train on one GPU. Training uses the configured
+validation split and writes checkpoints and logs under `work_dirs/rhcnet_duo`.
+
 ```
-$ python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duoc.py
+python tools/prepare_duo.py
+python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py --work-dir work_dirs/rhcnet_duo --gpus 1
 ```
 
 ## Test
 
+Evaluate the final checkpoint on the DUO test split. `--eval bbox` prints the
+numeric COCO bbox metrics and saves them as a timestamped JSON file in
+`test_output`. `--show-dir` saves annotated images under
+`test_output/bbox_images`. On the labeled DUO test split, this repository's
+visualizer marks matched detections green, unmatched detections red, and missed
+ground-truth boxes blue; it chooses a per-image visualization threshold, so
+`--show-score-thr` is not used for this path.
+
 ```
-$ python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py <path/to/checkpoints> --eval bbox
+python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py work_dirs/rhcnet_duo/latest.pth --eval bbox --work-dir work_dirs/rhcnet_duo/test_output --show-dir work_dirs/rhcnet_duo/test_output/bbox_images
 ```
 
 
