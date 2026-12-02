@@ -1,0 +1,46 @@
+(rhcnet) C:\Users\jwink\RHCNet>python tools\test.py configs\rhcnet\rhcnet_tood_r50_fpn_anchor_based_2x_duo.py ^
+More?   work_dirs\rhcnet_underwater_v2\epoch_35.pth ^
+More?   --eval bbox ^
+More?   --cfg-options model.bbox_head.num_classes=2 ^
+More?   data.test.ann_file=data/underwater.v2i.coco-mmdetection/test/_annotations.coco.json ^
+More?   data.test.img_prefix=data/underwater.v2i.coco-mmdetection/test/ ^
+More?   data.test.classes="('SeaCucumber','Shell')"
+loading annotations into memory...
+Done (t=0.03s)
+creating index...
+index created!
+load checkpoint from local path: work_dirs\rhcnet_underwater_v2\epoch_35.pth
+[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 44/44, 1.0 task/s, elapsed: 42s, ETA:     0s
+Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.00s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.20s).
+Accumulating evaluation results...
+DONE (t=0.03s).
+
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.615
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=1000 ] = 0.943
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=1000 ] = 0.715
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=1000 ] = -1.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=1000 ] = 0.500
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=1000 ] = 0.616
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.687
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=300 ] = 0.687
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=1000 ] = 0.687
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=1000 ] = -1.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=1000 ] = 0.500
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=1000 ] = 0.688
+
+
++-------------+-------+----------+-------+
+| category    | AP    | category | AP    |
++-------------+-------+----------+-------+
+| SeaCucumber | 0.547 | Shell    | 0.683 |
++-------------+-------+----------+-------+
+OrderedDict([('bbox_mAP', 0.615), ('bbox_mAP_50', 0.943), ('bbox_mAP_75', 0.715), ('bbox_mAP_s', -1.0), ('bbox_mAP_m', 0.5), ('bbox_mAP_l', 0.616), ('bbox_mAP_copypaste', '0.615 0.943 0.715 -1.000 0.500 0.616')])
+
+(rhcnet) C:\Users\jwink\RHCNet>
