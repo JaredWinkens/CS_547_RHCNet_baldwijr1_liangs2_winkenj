@@ -5,3 +5,4 @@ __pycache__/
 *.pth
 vis/
 inbox/
+bbox_images/

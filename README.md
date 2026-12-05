@@ -79,13 +79,13 @@ python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py 
 Evaluate the final checkpoint on the DUO test split. `--eval bbox` prints the
 numeric COCO bbox metrics and saves them as a timestamped JSON file in
 `test_output`. `--show-dir` saves annotated images under
-`test_output/bbox_images`. On the labeled DUO test split, this repository's
-visualizer marks matched detections green, unmatched detections red, and missed
-ground-truth boxes blue; it chooses a per-image visualization threshold, so
-`--show-score-thr` is not used for this path.
+`test_output/bbox_images`. The test pipeline visualizes predictions without
+loading ground-truth boxes into each batch, so `--show-score-thr 0.3` controls
+which predicted boxes are drawn. `--eval bbox` still evaluates against the
+COCO annotations.
 
 ```
-python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py work_dirs/rhcnet_duo/latest.pth --eval bbox --work-dir work_dirs/rhcnet_duo/test_output --show-dir work_dirs/rhcnet_duo/test_output/bbox_images
+python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py work_dirs/rhcnet_duo/latest.pth --eval bbox --work-dir work_dirs/rhcnet_duo/test_output --show-dir work_dirs/rhcnet_duo/test_output/bbox_images --show-score-thr 0.3
 ```
 
 
