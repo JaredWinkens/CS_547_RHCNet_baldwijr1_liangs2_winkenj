@@ -95,6 +95,27 @@ $ mim install mmdet==2.22.0
 $ pip install mmcv==1.4.0
 $ pip install mmcv-full==1.4.0 -f https://download.openmmlab.com/mmcv/dist/cu113/torch1.10.0/index.html  
 $ pip install -U scikit-learn 
+$ pip install yapf==0.40.1
 $ conda install pytorch=1.10.1 torchvision==0.11.2 torchaudio==0.10.1 -c pytorch 
 ```
-4. 
+4. Install datasets as desired:
+   - For DUO, run:
+  ```
+
+  ```
+  - For the underwater vision set (outside set 1):
+5. Navigate to the following file:
+```
+  .../CS_547_RHCNet_baldwijr1_liangs2_winkenj/configs/_base_/datasets/duo_detection.py
+```
+Modify the following line with the directory of the dataset you'd like to run on:
+```
+
+```
+
+1. After all dependency installs are complete:
+Make sure youa re in the main the main directory (above data and configs).
+If training on DUO is desired, run the following without modifying anything else:
+```
+python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_2x_duo.py
+```
