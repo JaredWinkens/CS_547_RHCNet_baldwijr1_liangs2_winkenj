@@ -24,7 +24,10 @@ def parse_args():
     parser = argparse.ArgumentParser(
         description='MMDet test (and eval) a model')
     parser.add_argument('config', help='test config file path')
-    parser.add_argument('checkpoint', help='checkpoint file')
+    parser.add_argument(
+        'checkpoint',
+        nargs='?',
+        help='checkpoint file (or use config default)')
     parser.add_argument(
         '--work-dir',
         help='the directory to save the file containing evaluation metrics')
@@ -52,8 +55,8 @@ def parse_args():
     parser.add_argument(
         '--show-score-thr',
         type=float,
-        default=0.3,
-        help='score threshold (default: 0.3)')
+        default=None,
+        help='score threshold for visualization')
     parser.add_argument(
         '--gpu-collect',
         action='store_true',
@@ -105,14 +108,32 @@ def parse_args():
     return args
 
 
+def _apply_config_defaults(args, cfg):
+    args.checkpoint = args.checkpoint or cfg.get('test_checkpoint')
+    if args.checkpoint is None:
+        raise ValueError(
+            'Specify a checkpoint argument or set '
+            'test_checkpoint in the config')
+    args.eval = args.eval or cfg.get('test_eval')
+    args.work_dir = args.work_dir or cfg.get('test_work_dir')
+    args.show_dir = args.show_dir or cfg.get('test_show_dir')
+    if args.show_score_thr is None:
+        args.show_score_thr = cfg.get('test_show_score_thr', 0.3)
+
+
 def main():
     args = parse_args()
+    cfg = Config.fromfile(args.config)
+    if args.cfg_options is not None:
+        cfg.merge_from_dict(args.cfg_options)
 
-    assert args.out or args.eval or args.format_only or args.show \
-        or args.show_dir, \
-        ('Please specify at least one operation (save/eval/format/show the '
-         'results / save the results) with the argument "--out", "--eval"'
-         ', "--format-only", "--show" or "--show-dir"')
+    _apply_config_defaults(args, cfg)
+
+    if not (args.out or args.eval or args.format_only or args.show
+            or args.show_dir):
+        raise ValueError(
+            'Specify an operation (--out, --eval, --format-only, '
+            '--show, or --show-dir), or set test defaults in the config')
 
     if args.eval and args.format_only:
         raise ValueError('--eval and --format_only cannot be both specified')
@@ -120,9 +141,6 @@ def main():
     if args.out is not None and not args.out.endswith(('.pkl', '.pickle')):
         raise ValueError('The output file must be a pkl file.')
 
-    cfg = Config.fromfile(args.config)
-    if args.cfg_options is not None:
-        cfg.merge_from_dict(args.cfg_options)
     # import modules from string list.
     if cfg.get('custom_imports', None):
         from mmcv.utils import import_modules_from_strings
