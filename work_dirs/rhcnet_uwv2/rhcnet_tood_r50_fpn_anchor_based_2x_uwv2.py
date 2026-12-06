@@ -1,6 +1,6 @@
 dataset_type = 'CocoDataset'
-classes = ('holothurian', 'echinus', 'scallop', 'starfish')
-data_root = 'data/DUO/'
+classes = ('SeaCucumber', 'Shell')
+data_root = 'data/UWV2/'
 img_norm_cfg = dict(
     mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
 train_pipeline = [
@@ -45,8 +45,8 @@ data = dict(
     workers_per_gpu=4,
     train=dict(
         type='CocoDataset',
-        ann_file='data/DUO/annotations/instances_train2017.json',
-        img_prefix='data/DUO/train2017/',
+        ann_file='data/UWV2/train/_annotations.coco.json',
+        img_prefix='data/UWV2/train/',
         pipeline=[
             dict(type='LoadImageFromFile'),
             dict(type='LoadAnnotations', with_bbox=True),
@@ -64,11 +64,12 @@ data = dict(
             dict(type='Pad', size_divisor=32),
             dict(type='DefaultFormatBundle'),
             dict(type='Collect', keys=['img', 'gt_bboxes', 'gt_labels'])
-        ]),
+        ],
+        classes=('SeaCucumber', 'Shell')),
     val=dict(
         type='CocoDataset',
-        ann_file='data/DUO/annotations/instances_val2017.json',
-        img_prefix='data/DUO/val2017/',
+        ann_file='data/UWV2/val/_annotations.coco.json',
+        img_prefix='data/UWV2/val/',
         pipeline=[
             dict(type='LoadImageFromFile'),
             dict(
@@ -87,11 +88,12 @@ data = dict(
                     dict(type='ImageToTensor', keys=['img']),
                     dict(type='Collect', keys=['img'])
                 ])
-        ]),
+        ],
+        classes=('SeaCucumber', 'Shell')),
     test=dict(
         type='CocoDataset',
-        ann_file='data/DUO/annotations/instances_test2017.json',
-        img_prefix='data/DUO/test2017/',
+        ann_file='data/UWV2/test/_annotations.coco.json',
+        img_prefix='data/UWV2/test/',
         pipeline=[
             dict(type='LoadImageFromFile'),
             dict(
@@ -110,7 +112,8 @@ data = dict(
                     dict(type='ImageToTensor', keys=['img']),
                     dict(type='Collect', keys=['img'])
                 ])
-        ]))
+        ],
+        classes=('SeaCucumber', 'Shell')))
 evaluation = dict(interval=1, metric='bbox')
 optimizer = dict(type='SGD', lr=0.001, momentum=0.9, weight_decay=0.0001)
 optimizer_config = dict(grad_clip=None)
@@ -119,7 +122,7 @@ lr_config = dict(
     warmup='linear',
     warmup_iters=500,
     warmup_ratio=0.001,
-    step=[27, 32])
+    step=[24, 30])
 runner = dict(type='EpochBasedRunner', max_epochs=35)
 checkpoint_config = dict(interval=1)
 log_config = dict(interval=50, hooks=[dict(type='TextLoggerHook')])
@@ -145,7 +148,7 @@ model = dict(
         type='HFCP', in_channels=[256, 512, 1024, 2048], out_channels=256),
     bbox_head=dict(
         type='TOODHead',
-        num_classes=4,
+        num_classes=2,
         in_channels=256,
         stacked_convs=6,
         feat_channels=256,
@@ -189,5 +192,10 @@ model = dict(
         score_thr=0.05,
         nms=dict(type='nms', iou_threshold=0.6),
         max_per_img=100))
-work_dir = './work_dirs\rhcnet_tood_r50_fpn_anchor_based_2x_duo'
+work_dir = 'work_dirs/rhcnet_uwv2'
+test_checkpoint = 'work_dirs/rhcnet_uwv2/latest.pth'
+test_eval = ['bbox']
+test_work_dir = 'work_dirs/rhcnet_uwv2/test_output'
+test_show_dir = 'work_dirs/rhcnet_uwv2/test_output/bbox_images'
+test_show_score_thr = 0.3
 gpu_ids = range(0, 1)

@@ -1,37 +1,3 @@
-2026-11-10 16:34:42,953 - mmdet - INFO - Environment info:
-------------------------------------------------------------
-sys.platform: win32
-Python: 3.7.12 | packaged by conda-forge | (default, Oct 26 2021, 05:35:01) [MSC v.1916 64 bit (AMD64)]
-CUDA available: True
-GPU 0: NVIDIA GeForce RTX 2060 SUPER
-CUDA_HOME: C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v11.3
-NVCC: Not Available
-GCC: n/a
-PyTorch: 1.10.1+cu113
-PyTorch compiling details: PyTorch built with:
-  - C++ Version: 199711
-  - MSVC 192829337
-  - Intel(R) Math Kernel Library Version 2020.0.2 Product Build 20200624 for Intel(R) 64 architecture applications
-  - Intel(R) MKL-DNN v2.2.3 (Git Hash 7336ca9f055cf1bfa13efb658fe15dc9b41f0740)
-  - OpenMP 2019
-  - LAPACK is enabled (usually provided by MKL)
-  - CPU capability usage: AVX2
-  - CUDA Runtime 11.3
-  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_37,code=compute_37
-  - CuDNN 8.2
-  - Magma 2.5.4
-  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.3, CUDNN_VERSION=8.2.0, CXX_COMPILER=C:/w/b/windows/tmp_bin/sccache-cl.exe, CXX_FLAGS=/DWIN32 /D_WINDOWS /GR /EHsc /w /bigobj -DUSE_PTHREADPOOL -openmp:experimental -IC:/w/b/windows/mkl/include -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DUSE_FBGEMM -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -DEDGE_PROFILER_USE_KINETO, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=1.10.1, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, 
-
-TorchVision: 0.11.2+cu113
-OpenCV: 5.0.0
-MMCV: 1.4.0
-MMCV Compiler: MSVC 192930137
-MMCV CUDA Compiler: 11.3
-MMDetection: 2.22.0+27253dc
-------------------------------------------------------------
-
-2026-11-10 16:34:43,499 - mmdet - INFO - Distributed training: False
-2026-11-10 16:34:44,020 - mmdet - INFO - Config:
 dataset_type = 'CocoDataset'
 classes = ('holothurian', 'echinus', 'scallop', 'starfish')
 data_root = 'data/DUO/'
@@ -223,6 +189,10 @@ model = dict(
         score_thr=0.05,
         nms=dict(type='nms', iou_threshold=0.6),
         max_per_img=100))
-work_dir = './work_dirs\rhcnet_tood_r50_fpn_anchor_based_2x_duo'
+work_dir = 'work_dirs/rhcnet_duo'
+test_checkpoint = 'work_dirs/rhcnet_duo/latest.pth'
+test_eval = ['bbox']
+test_work_dir = 'work_dirs/rhcnet_duo/test_output'
+test_show_dir = 'work_dirs/rhcnet_duo/test_output/bbox_images'
+test_show_score_thr = 0.3
 gpu_ids = range(0, 1)
-
