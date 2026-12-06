@@ -2,7 +2,7 @@
 
 ## This is a fork created for a CS 547 class project at SUNY Polytechnic Institute
 
-Team Members:
+**Team Members**:
 * Joshua Baldwin
 * Simon Liang
 * Jared Winkens
@@ -86,7 +86,7 @@ Run the following script from the repository root:
 ```
 python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
 ```
-The config defaults to `latest.pth`, bbox evaluation, and saving visualized
+The config defaults to `work_dirs/rhcnet_duo/latest.pth`, bbox evaluation, and saving visualized
 detections. Bbox metrics print to the terminal and are saved as timestamped
 JSON under `work_dirs/rhcnet_duo/test_output`; annotated images are saved under
 `work_dirs/rhcnet_duo/test_output/bbox_images`.
