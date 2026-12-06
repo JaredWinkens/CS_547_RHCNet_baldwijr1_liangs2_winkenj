@@ -9,7 +9,7 @@ Result:
         imgs/{train,val,test}/*.jpg
 
 Usage:
-    python tools/prepare_uodd.py
+    python tools/prepare_uwod.py
 """
 
 import json
@@ -21,10 +21,12 @@ from pathlib import Path
 
 
 DATA_DIR = Path(__file__).resolve().parents[1] / 'data'
-NAME = 'Underwater-object-detection-dataset'
+NAME = 'UWOD'
+REPOSITORY = 'Underwater-object-detection-dataset'
 UODD_DIR = DATA_DIR / NAME
 COMMIT = 'e54288dcfdf98bc271e22ee0c8f34171a755b2b5'
-URL = 'https://github.com/LehiChiang/{}/archive/{}.zip'.format(NAME, COMMIT)
+URL = 'https://github.com/LehiChiang/{}/archive/{}.zip'.format(
+    REPOSITORY, COMMIT)
 SPLITS = ('train', 'val', 'test')
 KEEP = ('annotations/coco/', 'imgs/')
 
