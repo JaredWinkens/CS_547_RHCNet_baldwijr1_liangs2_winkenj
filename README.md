@@ -8,25 +8,9 @@ Underwater images commonly suffer from foreground-background ambiguity, loss of 
 
 ![pipeline](./model.png)
 
-## Dependencies
+## Experiments
 
-- Python == 3.7.11
-- PyTorch == 1.10.1
-- mmdetection == 2.22.0
-- mmcv == 1.4.0
-- numpy == 1.21.2
-
-## Installation
-
-The basic installation follows with [mmdetection](https://github.com/mousecpn/mmdetection/blob/master/docs/get_started.md). It is recommended to use manual installation. 
-
-## Datasets
-
-**DUO**: https://github.com/chongweiliu/DUO
-
-**UTDAC2020**: https://drive.google.com/file/d/1avyB-ht3VxNERHpAwNTuBRFOxiXDMczI/view?usp=sharing
-
-### Train and test on DUO
+### Experiment 1: Replicate Original Results (DUO Dataset)
 
 **Prepare the data**
 
@@ -66,7 +50,17 @@ JSON under `work_dirs/rhcnet_duo/test_output`; annotated images are saved under
 python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
 ```
 
-### Train and test on UWOD
+**Results (test set, bbox; evaluated 2026-12-05)**
+
+| AP (IoU 0.50:0.95) | AP50 | AP75 |
+| ---: | ---: | ---: |
+| 70.0% | 86.6% | 76.7% |
+
+Example annotated predictions from the DUO test set:
+
+![DUO test-set detections](./results/experiment_samples/duo_test_example.jpg)
+
+### Experiment 2a: Test Approach on New Dataset (UWOD)
 
 **Prepare the data**
 
@@ -100,7 +94,17 @@ Metrics are printed and saved as timestamped JSON under
 `work_dirs/rhcnet_uwod/test_output`; visualizations are
 saved under `work_dirs/rhcnet_uwod/test_output/bbox_images`.
 
-### Train and test on UWV2
+**Results (test set, bbox; evaluated 2026-12-05)**
+
+| AP (IoU 0.50:0.95) | AP50 | AP75 |
+| ---: | ---: | ---: |
+| 51.0% | 89.4% | 53.7% |
+
+Example annotated predictions from the UWOD test set:
+
+![UWOD test-set detections](./results/experiment_samples/uwod_test_example.jpg)
+
+### Experiment 2b: Test Approach on New Dataset (UWV2)
 
 **Prepare the data**
 
@@ -133,19 +137,14 @@ Checkpoints are saved under `work_dirs/rhcnet_uwv2`. Metrics are printed and
 saved as timestamped JSON under `work_dirs/rhcnet_uwv2/test_output`;
 visualizations are saved under `work_dirs/rhcnet_uwv2/test_output/bbox_images`.
 
----
+**Results (test set, bbox; evaluated 2026-12-05)**
 
-Other underwater datasets: https://github.com/mousecpn/Collection-of-Underwater-Object-Detection-Dataset
+| AP (IoU 0.50:0.95) | AP50 | AP75 |
+| ---: | ---: | ---: |
+| 61.5% | 94.3% | 71.5% |
 
-## Results
+Example annotated predictions from the UWV2 test set:
 
-![pipeline](./result.png)
-
-
-
-## Acknowledgement
-
-Thanks MMDetection team for the wonderful open source project!
-
+![UWV2 test-set detections](./results/experiment_samples/uwv2_test_example.jpg)
 
 
