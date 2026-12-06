@@ -26,70 +26,115 @@ The basic installation follows with [mmdetection](https://github.com/mousecpn/mm
 
 **UTDAC2020**: https://drive.google.com/file/d/1avyB-ht3VxNERHpAwNTuBRFOxiXDMczI/view?usp=sharing
 
-### Prepare DUO automatically
+### Train and test on DUO
 
-From the repository root, run:
+**Prepare the data**
+
+Run the preparation script from the repository root:
 
 ```
 python tools/prepare_duo.py
 ```
 
-The script uses an existing DUO extraction/archive when available; otherwise it
-downloads the DUO archive from [Figshare](https://figshare.com/articles/dataset/DUO_zip/25370527)
+It uses an existing DUO extraction/archive when available; otherwise it
+downloads the archive from [Figshare](https://figshare.com/articles/dataset/DUO_zip/25370527)
 and verifies its checksum. It prepares the COCO files and image folders under
-`data/DUO`, as expected by the RHCNet DUO config. If the source has no validation
-split, 10% of the training images are reserved for validation using a fixed seed;
-the official test split is kept separate. The downloaded archive is about 3.4 GB,
-in addition to space needed for the extracted images. The Figshare record lists
-the dataset under CC BY 4.0; refer to it for attribution and redistribution terms.
+`data/DUO`. If the source has no validation split, 10% of the training images
+are reserved for validation using a fixed seed; the official test split stays
+separate. The archive is about 3.4 GB, in addition to the extracted images.
+The Figshare record lists the dataset under CC BY 4.0; refer to it for
+attribution and redistribution terms.
+
+**Train**
+
+The config uses the prepared validation split, saves checkpoints/logs under
+`work_dirs/rhcnet_duo`, and defaults to single-GPU training:
+
+```
+python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
+```
+
+**Test**
+
+The config defaults to `latest.pth`, bbox evaluation, and saving visualized
+detections. Bbox metrics print to the terminal and are saved as timestamped
+JSON under `work_dirs/rhcnet_duo/test_output`; annotated images are saved under
+`work_dirs/rhcnet_duo/test_output/bbox_images`.
+
+```
+python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
+```
+
+### Train and test on UWOD
+
+**Prepare the data**
+
+```
+python tools/prepare_uwod.py
+```
+
+The script places the COCO dataset under
+`data/UWOD`.
+
+**Train**
+
+The config presets the dataset paths, its three classes, and a dedicated
+checkpoint directory. Run from the repository root:
+
+```
+python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwod.py
+```
+
+**Test**
+
+The config defaults to `latest.pth`, bbox evaluation, and saving visualized
+detections. No extra flags are needed:
+
+```
+python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwod.py
+```
+
+Checkpoints are saved under `work_dirs/rhcnet_uwod`.
+Metrics are printed and saved as timestamped JSON under
+`work_dirs/rhcnet_uwod/test_output`; visualizations are
+saved under `work_dirs/rhcnet_uwod/test_output/bbox_images`.
+
+### Train and test on UWV2
+
+**Prepare the data**
+
+```
+python tools/prepare_uwv2.py
+```
+
+The script downloads the COCO dataset to `data/UWV2`. Its export has train and
+test splits; preparation reserves 10% of train for validation using a fixed
+seed, while keeping test separate.
+
+**Train**
+
+The config presets UWV2's two classes, dataset paths, and output directory:
+
+```
+python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwv2.py
+```
+
+**Test**
+
+The config defaults to `latest.pth`, bbox evaluation, and saving visualized
+detections:
+
+```
+python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwv2.py
+```
+
+Checkpoints are saved under `work_dirs/rhcnet_uwv2`. Metrics are printed and
+saved as timestamped JSON under `work_dirs/rhcnet_uwv2/test_output`;
+visualizations are saved under `work_dirs/rhcnet_uwv2/test_output/bbox_images`.
+
+---
 
 Other underwater datasets: https://github.com/mousecpn/Collection-of-Underwater-Object-Detection-Dataset
-
-After downloading all datasets, create udmdet document.
-
-```
-$ cd data
-$ mkdir udmdet
-```
-
-It is recommended to symlink the dataset root to `$data`.
-
-```
-udmdet
-├── data
-│   ├── DUO
-│   │   ├── annotaions
-│   │   ├── train2017
-│   │   ├── test2017
-```
-
-
-## Train
-
-Prepare the dataset once, then train on one GPU. Training uses the configured
-validation split and writes checkpoints and logs under `work_dirs/rhcnet_duo`.
-
-```
-python tools/prepare_duo.py
-python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py --work-dir work_dirs/rhcnet_duo --gpus 1
-```
-
-## Test
-
-Evaluate the final checkpoint on the DUO test split. `--eval bbox` prints the
-numeric COCO bbox metrics and saves them as a timestamped JSON file in
-`test_output`. `--show-dir` saves annotated images under
-`test_output/bbox_images`. The test pipeline visualizes predictions without
-loading ground-truth boxes into each batch, so `--show-score-thr 0.3` controls
-which predicted boxes are drawn. `--eval bbox` still evaluates against the
-COCO annotations.
-
-```
-python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py work_dirs/rhcnet_duo/latest.pth --eval bbox --work-dir work_dirs/rhcnet_duo/test_output --show-dir work_dirs/rhcnet_duo/test_output/bbox_images --show-score-thr 0.3
-```
-
-
-
 
 ## Results
 
