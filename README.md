@@ -49,6 +49,7 @@ attribution and redistribution terms.
 
 The config uses the prepared validation split, saves checkpoints/logs under
 `work_dirs/rhcnet_duo`, and defaults to single-GPU training:
+*Note: If possible, avoid running other applications in the background that directly use or allocate an excessive amount of memory to ensure that the training is able to run. If there isn't enough memory available, you may recieve a Broken Pipe Error
 
 ```
 python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
