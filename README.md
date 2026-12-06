@@ -1,6 +1,13 @@
 # RHCNet: Residual-Guided Hierarchical Calibration Network for Robust Underwater Object Detection
 
-This repository contains the code (in PyTorch) 
+## This is a fork created for a CS 547 class project at SUNY Polytechnic Institute
+
+Team Members:
+* Joshua Baldwin
+* Simon Liang
+* Jared Winkens
+
+For our project we trained and tested the author's approach on one of the original datasets (DUO) and two new datasets (UWOD and UWV2). No modifications were made to the model architecture however some existing setup, training, and testing scripts were modifed/added to help facilitate running each experiment.
 
 ## Introduction
 
@@ -8,117 +15,15 @@ Underwater images commonly suffer from foreground-background ambiguity, loss of 
 
 ![pipeline](./model.png)
 
-## Experiments
+## Datasets Used
 
-Detailed experiment metrics and paired ground-truth/prediction examples are
-collected in [RESULTS.md](./RESULTS.md).
+**DUO (Original)**: https://github.com/chongweiliu/DUO
 
-### Experiment 1: Replicate Original Results (DUO Dataset)
+**UWOD (New)**: https://github.com/LehiChiang/Underwater-object-detection-dataset
 
-**Prepare the data**
+**UWV2 (New)**: https://universe.roboflow.com/yolo-adfzk/underwater-qoqz8/dataset/2
 
-Run the preparation script from the repository root:
-
-```
-python tools/prepare_duo.py
-```
-
-It uses an existing DUO extraction/archive when available; otherwise it
-downloads the archive from [Figshare](https://figshare.com/articles/dataset/DUO_zip/25370527)
-and verifies its checksum. It prepares the COCO files and image folders under
-`data/DUO`. If the source has no validation split, 10% of the training images
-are reserved for validation using a fixed seed; the official test split stays
-separate. The archive is about 3.4 GB, in addition to the extracted images.
-The Figshare record lists the dataset under CC BY 4.0; refer to it for
-attribution and redistribution terms.
-
-**Train**
-
-The config uses the prepared validation split, saves checkpoints/logs under
-`work_dirs/rhcnet_duo`, and defaults to single-GPU training:
-*Note: If possible, avoid running other applications in the background that directly use or allocate an excessive amount of memory to ensure that the training is able to run. If there isn't enough memory available, you may recieve a Broken Pipe Error
-
-```
-python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
-```
-
-**Test**
-
-The config defaults to `latest.pth`, bbox evaluation, and saving visualized
-detections. Bbox metrics print to the terminal and are saved as timestamped
-JSON under `work_dirs/rhcnet_duo/test_output`; annotated images are saved under
-`work_dirs/rhcnet_duo/test_output/bbox_images`.
-
-```
-python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
-```
-
-### Experiment 2a: Test Approach on New Dataset (UWOD)
-
-**Prepare the data**
-
-```
-python tools/prepare_uwod.py
-```
-
-The script places the COCO dataset under
-`data/UWOD`.
-
-**Train**
-
-The config presets the dataset paths, its three classes, and a dedicated
-checkpoint directory. Run from the repository root:
-
-```
-python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwod.py
-```
-
-**Test**
-
-The config defaults to `latest.pth`, bbox evaluation, and saving visualized
-detections. No extra flags are needed:
-
-```
-python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwod.py
-```
-
-Checkpoints are saved under `work_dirs/rhcnet_uwod`.
-Metrics are printed and saved as timestamped JSON under
-`work_dirs/rhcnet_uwod/test_output`; visualizations are
-saved under `work_dirs/rhcnet_uwod/test_output/bbox_images`.
-
-### Experiment 2b: Test Approach on New Dataset (UWV2)
-
-**Prepare the data**
-
-```
-python tools/prepare_uwv2.py
-```
-
-The script downloads the COCO dataset to `data/UWV2`. Its export has train and
-test splits; preparation reserves 10% of train for validation using a fixed
-seed, while keeping test separate.
-
-**Train**
-
-The config presets UWV2's two classes, dataset paths, and output directory:
-
-```
-python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwv2.py
-```
-
-**Test**
-
-The config defaults to `latest.pth`, bbox evaluation, and saving visualized
-detections:
-
-```
-python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwv2.py
-```
-
-Checkpoints are saved under `work_dirs/rhcnet_uwv2`. Metrics are printed and
-saved as timestamped JSON under `work_dirs/rhcnet_uwv2/test_output`;
-visualizations are saved under `work_dirs/rhcnet_uwv2/test_output/bbox_images`.
+## Setup
 
 1. In an existing conda environment, run the following command to set up a new conda environment with the appropriate Python version:
 ```
@@ -140,3 +45,130 @@ $ pip install -U scikit-learn
 $ pip install yapf==0.40.1
 $ conda install pytorch=1.10.1 torchvision==0.11.2 torchaudio==0.10.1 -c pytorch 
 ```
+
+## Experiments
+
+Detailed experiment metrics and paired ground-truth/prediction examples are
+collected in [RESULTS.md](./RESULTS.md).
+
+### Experiment 1: Replicate Original Results (DUO Dataset)
+
+**Prepare the data**
+
+Run the following script from the repository root:
+
+```
+python tools/prepare_duo.py
+```
+
+The script places the dataset under `data/DUO`.
+
+**Get model weights**
+
+* **Option 1 (Recommended)**: Download Pre-trained Weights
+    
+    Download the PTH file from here [Pre-trained Model Weights for the DUO Dataset](https://sunypoly-my.sharepoint.com/:u:/r/personal/winkenj_sunypoly_edu/Documents/FALL%202026/CS%20547/RHCNet/Experiments/DUO/latest.pth?d=w1bf9233d9b5a463599befd49a32d9d95&csf=1&web=1&e=69chz3) and place it under `work_dirs/rhcnet_duo`.
+
+* **Option 2**: Train Model from Scratch
+    
+    Run the following script from the repository root:
+
+    ```
+    python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
+    ```
+    
+    *Note: If possible, avoid running other applications in the background that directly use or allocate an excessive amount of memory to ensure that the training is able to run. If there isn't enough memory available, you may recieve a Broken Pipe Error*
+
+**Test**
+
+Run the following script from the repository root:
+
+```
+python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
+```
+The config defaults to `latest.pth`, bbox evaluation, and saving visualized
+detections. Bbox metrics print to the terminal and are saved as timestamped
+JSON under `work_dirs/rhcnet_duo/test_output`; annotated images are saved under
+`work_dirs/rhcnet_duo/test_output/bbox_images`.
+
+---
+
+### Experiment 2a: Test Approach on New Dataset (UWOD)
+
+**Prepare the data**
+
+Run the following script from the repository root:
+
+```
+python tools/prepare_uwod.py
+```
+
+The script places the dataset under `data/UWOD`.
+
+**Get model weights**
+
+* **Option 1 (Recommended)**: Download Pre-trained Weights
+    
+    Download the PTH file from here [Pre-trained Model Weights for the UWOD Dataset](https://sunypoly-my.sharepoint.com/:u:/r/personal/winkenj_sunypoly_edu/Documents/FALL%202026/CS%20547/RHCNet/Experiments/UWOD/latest.pth?d=wd9ad7bdd9ed5447cac6f68ccfc0e2fdd&csf=1&web=1&e=B7YHTP) and place it under `work_dirs/rhcnet_uwod`.
+
+* **Option 2**: Train Model from Scratch
+    
+    Run the following script from the repository root:
+    ```
+    python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwod.py
+    ```
+
+**Test**
+
+Run the following script from the repository root:
+
+```
+python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwod.py
+```
+The config defaults to `work_dirs/rhcnet_uwod/latest.pth`, bbox evaluation, and saving visualized
+detections. Bbox metrics print to the terminal and are saved as timestamped
+JSON under `work_dirs/rhcnet_uwod/test_output`; annotated images are saved under
+`work_dirs/rhcnet_uwod/test_output/bbox_images`.
+
+---
+
+### Experiment 2b: Test Approach on New Dataset (UWV2)
+
+**Prepare the data**
+
+Run the following script from the repository root:
+
+```
+python tools/prepare_uwv2.py
+```
+
+The script places the dataset under `data/UWV2`.
+
+**Get model weights**
+
+* **Option 1 (Recommended)**: Download Pre-trained Weights
+    
+    Download the PTH file from here [Pre-trained Model Weights for the UWV2 Dataset](https://sunypoly-my.sharepoint.com/:u:/r/personal/winkenj_sunypoly_edu/Documents/FALL%202026/CS%20547/RHCNet/Experiments/UWV2/latest.pth?d=w294317b5027344c28a61526f427d016b&csf=1&web=1&e=ocFBJP) and place it under `work_dirs/rhcnet_uwv2`.
+
+* **Option 2**: Train Model from Scratch
+    
+    Run the following script from the repository root:
+
+    ```
+    python tools/train.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwv2.py
+    ```
+
+**Test**
+
+Run the following script from the repository root:
+
+```
+python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwv2.py
+```
+
+The config defaults to `work_dirs/rhcnet_uwv2/latest.pth`, bbox evaluation, and saving visualized
+detections. Bbox metrics print to the terminal and are saved as timestamped
+JSON under `work_dirs/rhcnet_uwv2/test_output`; annotated images are saved under
+`work_dirs/rhcnet_uwv2/test_output/bbox_images`.
+
+---
