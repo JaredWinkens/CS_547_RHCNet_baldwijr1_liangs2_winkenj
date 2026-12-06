@@ -8,25 +8,9 @@ Underwater images commonly suffer from foreground-background ambiguity, loss of 
 
 ![pipeline](./model.png)
 
-## Dependencies
+## Experiments
 
-- Python == 3.7.11
-- PyTorch == 1.10.1
-- mmdetection == 2.22.0
-- mmcv == 1.4.0
-- numpy == 1.21.2
-
-## Installation
-
-The basic installation follows with [mmdetection](https://github.com/mousecpn/mmdetection/blob/master/docs/get_started.md). It is recommended to use manual installation. 
-
-## Datasets
-
-**DUO**: https://github.com/chongweiliu/DUO
-
-**UTDAC2020**: https://drive.google.com/file/d/1avyB-ht3VxNERHpAwNTuBRFOxiXDMczI/view?usp=sharing
-
-### Train and test on DUO
+### Experiment 1: Replicate Original Results (DUO Dataset)
 
 **Prepare the data**
 
@@ -65,7 +49,7 @@ JSON under `work_dirs/rhcnet_duo/test_output`; annotated images are saved under
 python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
 ```
 
-### Train and test on UWOD
+### Experiment 2a: Test Approach on New Dataset (UWOD)
 
 **Prepare the data**
 
@@ -99,7 +83,7 @@ Metrics are printed and saved as timestamped JSON under
 `work_dirs/rhcnet_uwod/test_output`; visualizations are
 saved under `work_dirs/rhcnet_uwod/test_output/bbox_images`.
 
-### Train and test on UWV2
+### Experiment 2b: Test Approach on New Dataset (UWV2)
 
 **Prepare the data**
 
@@ -131,20 +115,6 @@ python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwv2.py
 Checkpoints are saved under `work_dirs/rhcnet_uwv2`. Metrics are printed and
 saved as timestamped JSON under `work_dirs/rhcnet_uwv2/test_output`;
 visualizations are saved under `work_dirs/rhcnet_uwv2/test_output/bbox_images`.
-
----
-
-Other underwater datasets: https://github.com/mousecpn/Collection-of-Underwater-Object-Detection-Dataset
-
-## Results
-
-![pipeline](./result.png)
-
-
-
-## Acknowledgement
-
-Thanks MMDetection team for the wonderful open source project!
 
 
 
