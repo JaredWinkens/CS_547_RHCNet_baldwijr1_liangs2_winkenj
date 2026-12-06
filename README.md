@@ -22,6 +22,9 @@ The basic installation follows with [mmdetection](https://github.com/mousecpn/mm
 
 ## Datasets
 
+NOTE: These are the original instructions for the installation and setup. For updated instructions, go to the section titled
+'CS547 Setup' at the bottom of this page.
+==============================================
 **DUO**: https://github.com/chongweiliu/DUO
 
 **UTDAC2020**: https://drive.google.com/file/d/1avyB-ht3VxNERHpAwNTuBRFOxiXDMczI/view?usp=sharing
@@ -73,5 +76,25 @@ $ python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
 
 Thanks MMDetection team for the wonderful open source project!
 
+## CS547 Setup
 
-
+1. In an existing conda environment, run the following command to set up a new conda environment with the appropriate Python version:
+```
+$ conda create --name uw_vision python=3.7.11
+```
+2. After the envioronment is created, run:
+```
+$ conda activate uw_vision
+```
+3. Run the following commands sequentially to install dependencies:
+```
+$ pip install numpy=1.21.2
+$ pip install -U openmim
+$ mim install mmengine  
+$ mim install mmdet==2.22.0
+$ pip install mmcv==1.4.0
+$ pip install mmcv-full==1.4.0 -f https://download.openmmlab.com/mmcv/dist/cu113/torch1.10.0/index.html  
+$ pip install -U scikit-learn 
+$ pip install yapf==0.40.1
+$ conda install pytorch=1.10.1 torchvision==0.11.2 torchaudio==0.10.1 -c pytorch 
+```
