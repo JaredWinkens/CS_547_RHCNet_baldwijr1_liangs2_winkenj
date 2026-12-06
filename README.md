@@ -120,4 +120,23 @@ Checkpoints are saved under `work_dirs/rhcnet_uwv2`. Metrics are printed and
 saved as timestamped JSON under `work_dirs/rhcnet_uwv2/test_output`;
 visualizations are saved under `work_dirs/rhcnet_uwv2/test_output/bbox_images`.
 
-
+1. In an existing conda environment, run the following command to set up a new conda environment with the appropriate Python version:
+```
+$ conda create --name uw_vision python=3.7.11
+```
+2. After the envioronment is created, run:
+```
+$ conda activate uw_vision
+```
+3. Run the following commands sequentially to install dependencies:
+```
+$ pip install numpy=1.21.2
+$ pip install -U openmim
+$ mim install mmengine  
+$ mim install mmdet==2.22.0
+$ pip install mmcv==1.4.0
+$ pip install mmcv-full==1.4.0 -f https://download.openmmlab.com/mmcv/dist/cu113/torch1.10.0/index.html  
+$ pip install -U scikit-learn 
+$ pip install yapf==0.40.1
+$ conda install pytorch=1.10.1 torchvision==0.11.2 torchaudio==0.10.1 -c pytorch 
+```
