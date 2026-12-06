@@ -1,0 +1,41 @@
+(rhcnet) C:\Users\jwink\CS_547_RHCNet_baldwijr1_liangs2_winkenj>python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
+loading annotations into memory...
+Done (t=0.10s)
+creating index...
+index created!
+load checkpoint from local path: work_dirs/rhcnet_duo/latest.pth
+[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 1111/1111, 1.1 task/s, elapsed: 1027s, ETA:     0s
+Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.12s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=11.19s).
+Accumulating evaluation results...
+DONE (t=1.14s).
+
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.700
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=1000 ] = 0.866
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=1000 ] = 0.767
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=1000 ] = 0.527
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=1000 ] = 0.716
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=1000 ] = 0.689
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.785
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=300 ] = 0.785
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=1000 ] = 0.785
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=1000 ] = 0.714
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=1000 ] = 0.804
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=1000 ] = 0.762
+
+
++-------------+-------+----------+-------+----------+-------+
+| category    | AP    | category | AP    | category | AP    |
++-------------+-------+----------+-------+----------+-------+
+| holothurian | 0.707 | echinus  | 0.761 | scallop  | 0.549 |
+| starfish    | 0.783 | None     | None  | None     | None  |
++-------------+-------+----------+-------+----------+-------+
+OrderedDict([('bbox_mAP', 0.7), ('bbox_mAP_50', 0.866), ('bbox_mAP_75', 0.767), ('bbox_mAP_s', 0.527), ('bbox_mAP_m', 0.716), ('bbox_mAP_l', 0.689), ('bbox_mAP_copypaste', '0.700 0.866 0.767 0.527 0.716 0.689')])
+
+(rhcnet) C:\Users\jwink\CS_547_RHCNet_baldwijr1_liangs2_winkenj>

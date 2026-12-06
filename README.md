@@ -10,6 +10,9 @@ Underwater images commonly suffer from foreground-background ambiguity, loss of 
 
 ## Experiments
 
+Detailed experiment metrics and paired ground-truth/prediction examples are
+collected in [RESULTS.md](./RESULTS.md).
+
 ### Experiment 1: Replicate Original Results (DUO Dataset)
 
 **Prepare the data**
@@ -49,16 +52,6 @@ JSON under `work_dirs/rhcnet_duo/test_output`; annotated images are saved under
 python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py
 ```
 
-**Results (test set, bbox; evaluated 2026-12-05)**
-
-| AP (IoU 0.50:0.95) | AP50 | AP75 |
-| ---: | ---: | ---: |
-| 70.0% | 86.6% | 76.7% |
-
-Example annotated predictions from the DUO test set:
-
-![DUO test-set detections](./results/experiment_samples/duo_test_example.jpg)
-
 ### Experiment 2a: Test Approach on New Dataset (UWOD)
 
 **Prepare the data**
@@ -93,16 +86,6 @@ Metrics are printed and saved as timestamped JSON under
 `work_dirs/rhcnet_uwod/test_output`; visualizations are
 saved under `work_dirs/rhcnet_uwod/test_output/bbox_images`.
 
-**Results (test set, bbox; evaluated 2026-12-05)**
-
-| AP (IoU 0.50:0.95) | AP50 | AP75 |
-| ---: | ---: | ---: |
-| 51.0% | 89.4% | 53.7% |
-
-Example annotated predictions from the UWOD test set:
-
-![UWOD test-set detections](./results/experiment_samples/uwod_test_example.jpg)
-
 ### Experiment 2b: Test Approach on New Dataset (UWV2)
 
 **Prepare the data**
@@ -135,15 +118,5 @@ python tools/test.py configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_uwv2.py
 Checkpoints are saved under `work_dirs/rhcnet_uwv2`. Metrics are printed and
 saved as timestamped JSON under `work_dirs/rhcnet_uwv2/test_output`;
 visualizations are saved under `work_dirs/rhcnet_uwv2/test_output/bbox_images`.
-
-**Results (test set, bbox; evaluated 2026-12-05)**
-
-| AP (IoU 0.50:0.95) | AP50 | AP75 |
-| ---: | ---: | ---: |
-| 61.5% | 94.3% | 71.5% |
-
-Example annotated predictions from the UWV2 test set:
-
-![UWV2 test-set detections](./results/experiment_samples/uwv2_test_example.jpg)
 
 

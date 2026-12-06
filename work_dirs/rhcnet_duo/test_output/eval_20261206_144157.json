@@ -1,0 +1,1 @@
+{"config": "configs/rhcnet/rhcnet_tood_r50_fpn_anchor_based_2x_duo.py", "metric": {"bbox_mAP": 0.7, "bbox_mAP_50": 0.866, "bbox_mAP_75": 0.767, "bbox_mAP_s": 0.527, "bbox_mAP_m": 0.716, "bbox_mAP_l": 0.689, "bbox_mAP_copypaste": "0.700 0.866 0.767 0.527 0.716 0.689"}}
